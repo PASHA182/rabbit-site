@@ -1,91 +1,74 @@
 # сайт про кроликов
 
-Учебный проект: FastAPI + SQLite на бэкенде и одностраничный React + Vite на фронте.
+Каталог пород, калькулятор кормления, гайд по уходу, квиз, галерея с лайками, мини-игра.
+
+**Стек:** React + Vite · FastAPI · SQLite · Docker
 
 ## Структура
 
 ```
 rabbit-site/
-├── app/                  бэкенд: FastAPI, SQLite, API и загрузка фото
-│   ├── main.py           создание приложения, роутеры, раздача frontend/dist
-│   ├── config.py         пути, лимиты и проверка сигнатур картинок
-│   ├── database.py       подключения, таблицы, стартовые кролики
-│   ├── schemas.py        pydantic-модели ответов
-│   ├── crud.py           SQL-запросы
-│   └── routers/rabbits.py  /api/rabbits
-├── frontend/             React + Vite (JavaScript, без TypeScript)
-│   ├── public/images/breeds/  фото пород (пока не обязательны)
-│   ├── public/images/quiz/    картинки результатов квиза
-│   ├── IMAGES.md             список нужных файлов и рекомендации по формату
-│   └── src/                  компоненты, хуки, данные и стили
-├── uploads/              загруженные через форму фото (в git не попадают)
-├── Dockerfile            многоэтапная сборка: Vite + Python
-├── docker-compose.yml    один сервис и именованный том для данных
-├── .dockerignore
+├── app/                  # бэкенд (FastAPI)
+│   ├── main.py
+│   ├── config.py
+│   ├── database.py
+│   ├── schemas.py
+│   ├── crud.py
+│   └── routers/rabbits.py
+├── frontend/             # React + Vite
+│   ├── public/images/    # breeds/, quiz/ (список файлов: IMAGES.md)
+│   └── src/              # components/, hooks/, data/, api/, styles/
+├── uploads/              # фото из галереи
+├── Dockerfile
+├── docker-compose.yml
 └── requirements.txt
 ```
 
-База создаётся сама при первом запуске и сразу содержит трёх кроликов. Удаление базы не ломает проект: стартовые данные вернутся. Локально база и фото лежат в корне проекта, в Docker — в `/data` внутри именованного тома.
+## Запуск
 
-## Запуск через Docker (самый простой)
-
-Из корня проекта:
+### Docker
 
 ```bash
 docker compose up --build
 ```
 
-Первый раз команда соберёт образ, дальше достаточно `docker compose up`. Откройте `http://127.0.0.1:8000`; документация API — `http://127.0.0.1:8000/docs`.
+http://127.0.0.1:8000 · остановить: `docker compose down` · сбросить данные: `docker compose down -v`
 
-Полезные команды:
+### Разработка (два терминала)
 
 ```bash
-docker compose logs -f        # следить за логами
-docker compose down           # остановить и удалить контейнер
-docker compose down -v        # остановить и полностью сбросить данные из тома
+# 1. бэкенд
+python -m venv venv
+venv\Scripts\Activate.ps1        # Linux/macOS: source venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload    # :8000
 ```
 
-Именованный том хранит `rabbits.db` и загруженные фото, поэтому они не пропадают при `docker compose restart` и пересоздании контейнера. `docker compose down -v` удаляет том вместе с данными.
-
-На бесплатном хостинге вроде Render диск часто эфемерный: без постоянного тома база и загрузки могут пропасть при перезапуске сервиса. Для учебного проекта это нормально, но важно помнить.
-
-## Запуск в разработке без Docker
-
-Два терминала из корня проекта.
-
-Бэкенд (порт 8000):
-
 ```bash
-venv\Scripts\Activate.ps1    # PowerShell; в CMD: venv\Scripts\activate.bat
-uvicorn app.main:app --reload
-```
-
-Фронт (порт 5173):
-
-```bash
+# 2. фронтенд
 cd frontend
 npm install
-npm run dev
+npm run dev                      # :5173, прокси /api и /uploads на :8000
 ```
 
-Откройте `http://127.0.0.1:5173`. Vite проксирует `/api` и `/uploads` на бэкенд. Документация API — `http://127.0.0.1:8000/docs`.
-
-## Прод без Docker
+### Прод (один порт)
 
 ```bash
-cd frontend
-npm install
-npm run build
-cd ..
-uvicorn app.main:app
+cd frontend && npm install && npm run build && cd ..
+uvicorn app.main:app             # сайт и API на :8000
 ```
 
-Откройте `http://127.0.0.1:8000`. Если `frontend/dist` существует, FastAPI сам раздаёт собранный фронт, картинки из `public/` и загруженные фото из `uploads/`. API и `/docs` работают на том же порту.
+## API
 
-Поведение без Docker не изменилось: переменную `DATA_DIR` можно не задавать — по умолчанию используется корень проекта.
+Swagger: `/docs`
 
-## Картинки
+| Метод | Путь | Описание |
+|---|---|---|
+| GET | `/api/rabbits` | список кроликов, лайки, `liked_by_me` |
+| POST | `/api/rabbits` | добавить (multipart: `name`, `description`, `photo` до 3 МБ) |
+| POST | `/api/rabbits/{id}/like` | поставить или снять лайк, заголовок `X-Client-Id` (UUID) |
 
-Сайт полностью работоспособен без фото: карточки пород и результаты квиза показывают крупные эмодзи-заглушки. Чтобы добавить фото, скачайте файлы по списку из `frontend/IMAGES.md` в папки `frontend/public/images/breeds/` и `frontend/public/images/quiz/`. Для dev-сервера достаточно положить файл в папку, для прода — пересобрать `npm run build`.
+## Данные
 
-Фото, загруженные посетителями через форму галереи, попадают в `uploads/` (в Docker — в `/data/uploads`) и отдаются по `/uploads/<uuid>.jpg`.
+SQLite (`rabbits.db`) + `uploads/`; в Docker лежат в томе `/data` (`DATA_DIR`).
+Таблицы: `rabbits`, `likes` (PK `rabbit_id + client_id`, один лайк на человека; `client_id` генерируется в браузере и хранится в localStorage).
