@@ -1,0 +1,16 @@
+services:
+  # Один контейнер: FastAPI раздаёт API, /docs и собранный фронт.
+  site:
+    build: .
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    environment:
+      # База и загрузки пишутся в именованный том, а не в папку проекта.
+      DATA_DIR: /data
+    volumes:
+      - rabbit-data:/data
+
+volumes:
+  # Именованный том переживает пересоздание контейнера и не зависит от прав Windows.
+  rabbit-data:

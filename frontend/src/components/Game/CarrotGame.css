@@ -1,0 +1,65 @@
+.carrot-game {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 28px);
+}
+
+.carrot-game-stage {
+  position: relative;
+  width: 100%;
+}
+
+.carrot-game canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
+  border-radius: 16px;
+  box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 28%, transparent);
+  touch-action: none;
+}
+
+.carrot-game-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.carrot-game-overlay span {
+  transform: translateY(-52px);
+  color: #fff;
+  font-size: clamp(1.5rem, 5vw, 2.4rem);
+  font-weight: 800;
+  text-shadow: 0 0 16px var(--accent), 0 0 34px var(--accent-2);
+}
+
+.carrot-game-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 24px;
+  margin-top: 18px;
+}
+
+.carrot-game-stat {
+  min-width: 108px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.carrot-game-stat strong {
+  color: #fff;
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.carrot-game-hint {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  text-align: center;
+}

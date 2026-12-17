@@ -1,0 +1,81 @@
+.rabbit-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.rabbit-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35), 0 0 24px color-mix(in srgb, var(--accent) 32%, transparent);
+  transform: translateY(-5px);
+}
+
+.rabbit-card-media {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--accent) 30%, transparent), rgba(8, 8, 20, 0.65));
+}
+
+.rabbit-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.rabbit-card:hover .rabbit-card-media img {
+  transform: scale(1.07);
+}
+
+.rabbit-card-emoji {
+  font-size: clamp(3.5rem, 9vw, 5rem);
+  line-height: 1;
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 70%, transparent));
+}
+
+.rabbit-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+.rabbit-card-name {
+  font-size: 1.1rem;
+}
+
+.rabbit-card-description {
+  flex: 1;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.rabbit-card-like {
+  justify-self: start;
+  min-height: 44px;
+  padding: 8px 18px;
+}
+
+.rabbit-card-like.is-liked {
+  border-color: #ff4f9a;
+  background: rgba(255, 79, 154, 0.22);
+}
+
+.rabbit-card-heart {
+  font-size: 1.2rem;
+}
+
+.rabbit-card-like.is-liked .rabbit-card-heart {
+  color: #ff6ba8;
+  animation: rabbit-heart-pulse 0.45s ease;
+}
+
+@keyframes rabbit-heart-pulse {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.45); }
+  100% { transform: scale(1); }
+}

@@ -1,0 +1,52 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: var(--nav-height);
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--section-bg);
+}
+
+.section-wave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(28px, 5vw, 64px);
+  transform: translateY(-99%);
+  pointer-events: none;
+}
+
+.section-wave svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.section-inner {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: clamp(3.5rem, 8vw, 6rem) clamp(16px, 4vw, 40px) clamp(4rem, 8vw, 7rem);
+}
+
+.section-header {
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+  text-align: center;
+}
+
+.section-kicker {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: var(--accent);
+  font-size: 1.4rem;
+  text-shadow: 0 0 14px var(--accent);
+}
+
+.section-subtitle {
+  margin-inline: auto;
+}

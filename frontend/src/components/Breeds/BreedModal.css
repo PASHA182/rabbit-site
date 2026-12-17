@@ -1,0 +1,282 @@
+.breed-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  color: #fff;
+  font-family: inherit;
+}
+
+.breed-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 4, 14, 0.72);
+  opacity: 0;
+  backdrop-filter: blur(0);
+  -webkit-backdrop-filter: blur(0);
+  transition: opacity 0.28s ease, backdrop-filter 0.28s ease, -webkit-backdrop-filter 0.28s ease;
+}
+
+.breed-modal-backdrop.is-visible {
+  opacity: 1;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.breed-modal-dialog {
+  position: relative;
+  width: min(820px, 100%);
+  max-height: calc(100dvh - 40px);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 45%),
+    radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--accent-2) 20%, transparent), transparent 42%),
+    rgba(14, 12, 32, 0.98);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.55),
+    0 0 40px color-mix(in srgb, var(--accent) 22%, transparent);
+  transition: transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.26s ease;
+  will-change: transform, opacity;
+}
+
+.breed-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 50%;
+  background: rgba(8, 8, 20, 0.72);
+  color: #fff;
+  font-size: 1.9rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.breed-modal-close:hover {
+  transform: rotate(90deg);
+  background: rgba(8, 8, 20, 0.95);
+}
+
+.breed-modal-close:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.breed-modal-body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(14px, 2vw, 26px);
+  padding: clamp(14px, 2vw, 24px);
+  max-height: calc(100dvh - 40px);
+}
+
+.breed-modal-media {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: min(46vh, 360px);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--accent) 30%, transparent), rgba(8, 8, 20, 0.7));
+}
+
+.breed-modal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.breed-modal-fallback {
+  font-size: clamp(4rem, 11vw, 7rem);
+  line-height: 1;
+}
+
+.breed-modal-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: clamp(6px, 1vw, 12px);
+}
+
+.breed-modal-title {
+  margin: 0;
+  padding-right: 48px;
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  line-height: 1.15;
+  text-shadow: 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.breed-modal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.breed-modal-chip {
+  padding: 4px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: color-mix(in srgb, var(--accent) 55%, white);
+  font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+  font-weight: 700;
+}
+
+.breed-modal-desc {
+  margin: 0;
+  color: color-mix(in srgb, white 78%, var(--accent));
+  font-size: clamp(0.82rem, 1.6vw, 1rem);
+  line-height: 1.4;
+}
+
+.breed-modal-about {
+  padding: clamp(8px, 1.4vw, 14px);
+  border: 1px solid color-mix(in srgb, var(--accent-2) 35%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--accent-2) 9%, transparent);
+}
+
+.breed-modal-about-title {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: clamp(0.95rem, 1.7vw, 1.15rem);
+}
+
+.breed-modal-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  margin: 0;
+}
+
+.breed-modal-facts > div {
+  min-width: 0;
+}
+
+.breed-modal-facts dt {
+  color: color-mix(in srgb, var(--accent) 70%, white);
+  font-size: clamp(0.68rem, 1.3vw, 0.78rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.breed-modal-facts dd {
+  margin: 2px 0 0;
+  font-size: clamp(0.78rem, 1.5vw, 0.92rem);
+  line-height: 1.3;
+}
+
+.breed-modal-fact--wide {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 767px) {
+  .breed-modal {
+    place-items: end stretch;
+    padding: 0;
+  }
+
+  .breed-modal-dialog {
+    width: 100%;
+    max-width: none;
+    max-height: 90dvh;
+    border-radius: 24px 24px 0 0;
+    border-bottom: 0;
+  }
+
+  .breed-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 14px 14px;
+    max-height: 90dvh;
+  }
+
+  .breed-modal-media {
+    width: 100%;
+    height: clamp(84px, 17dvh, 130px);
+  }
+
+  .breed-modal-fallback {
+    font-size: clamp(3rem, 14vw, 4.5rem);
+  }
+
+  .breed-modal-close {
+    top: 8px;
+    right: 8px;
+  }
+
+  .breed-modal-content {
+    gap: 6px;
+  }
+
+  .breed-modal-title {
+    padding-right: 44px;
+    font-size: clamp(1.15rem, 5.5vw, 1.5rem);
+  }
+
+  .breed-modal-meta {
+    gap: 6px;
+  }
+
+  .breed-modal-chip {
+    padding: 3px 10px;
+    font-size: clamp(0.68rem, 3vw, 0.8rem);
+  }
+
+  .breed-modal-desc {
+    font-size: clamp(0.76rem, 3.3vw, 0.88rem);
+    line-height: 1.3;
+  }
+
+  .breed-modal-about {
+    padding: 8px 10px;
+    border-radius: 12px;
+  }
+
+  .breed-modal-about-title {
+    margin-bottom: 5px;
+    font-size: clamp(0.82rem, 3.5vw, 1rem);
+  }
+
+  .breed-modal-facts {
+    gap: 5px 10px;
+  }
+
+  .breed-modal-facts dt {
+    font-size: clamp(0.62rem, 2.7vw, 0.72rem);
+  }
+
+  .breed-modal-facts dd {
+    font-size: clamp(0.7rem, 3.1vw, 0.82rem);
+    line-height: 1.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breed-modal-backdrop,
+  .breed-modal-dialog {
+    transition: opacity 0.18s ease;
+  }
+
+  .breed-modal-dialog {
+    transform: none !important;
+  }
+
+  .breed-modal-close:hover {
+    transform: none;
+  }
+}

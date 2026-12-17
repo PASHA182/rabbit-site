@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.py[cod]
+rabbits.db
+uploads/*
+!uploads/.gitkeep
+node_modules/
+frontend/dist/
+.env

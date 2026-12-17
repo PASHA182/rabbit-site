@@ -1,0 +1,71 @@
+.breed-catalog-controls {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-bottom: 26px;
+  padding: 18px;
+}
+
+.breed-catalog-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.breed-catalog-counter {
+  align-self: end;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.breed-catalog-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.breed-catalog-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.breed-catalog-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+@media (min-width: 560px) {
+  .breed-catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .breed-catalog-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .breed-catalog-counter {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 900px) {
+  .breed-catalog-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .breed-catalog-controls {
+    grid-template-columns: 1fr 200px auto;
+    align-items: end;
+  }
+
+  .breed-catalog-counter {
+    grid-column: auto;
+    white-space: nowrap;
+  }
+}

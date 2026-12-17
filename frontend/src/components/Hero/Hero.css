@@ -1,0 +1,88 @@
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: calc(100svh - var(--nav-height));
+  padding: clamp(3rem, 9vw, 7rem) clamp(16px, 4vw, 40px);
+  overflow: hidden;
+  background: var(--hero-bg);
+  scroll-margin-top: var(--nav-height);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  right: 50%;
+  bottom: 0;
+  left: 50%;
+  width: 120vw;
+  height: 320px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center bottom, rgba(255, 79, 163, 0.22), transparent 70%);
+  pointer-events: none;
+}
+
+.hero-float-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-float {
+  position: absolute;
+  line-height: 1;
+  will-change: transform;
+  animation: hero-drift var(--duration) ease-in-out var(--delay) infinite alternate;
+}
+
+@keyframes hero-drift {
+  from { transform: translate3d(0, 0, 0) rotate(var(--rotate)); }
+  to { transform: translate3d(var(--drift), -36px, 0) rotate(calc(var(--rotate) + 22deg)); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 940px;
+  text-align: center;
+}
+
+.hero-bunny {
+  display: inline-block;
+  font-size: clamp(3.5rem, 13vw, 7rem);
+  line-height: 1;
+  filter: drop-shadow(0 0 26px rgba(255, 79, 163, 0.85));
+  animation: hero-bob 4s ease-in-out infinite;
+}
+
+@keyframes hero-bob {
+  50% { transform: translateY(-14px) rotate(-5deg); }
+}
+
+.hero-title {
+  margin-top: clamp(12px, 3vw, 24px);
+  font-size: clamp(2.6rem, 10vw, 6rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  text-transform: lowercase;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 79, 163, 0.9), 0 0 34px rgba(255, 79, 163, 0.65), 0 0 70px rgba(176, 107, 255, 0.5);
+  animation: hero-glow 5s ease-in-out infinite;
+}
+
+@keyframes hero-glow {
+  50% { text-shadow: 0 0 16px rgba(255, 79, 163, 1), 0 0 50px rgba(255, 79, 163, 0.75), 0 0 90px rgba(176, 107, 255, 0.6); }
+}
+
+.hero-subtitle {
+  margin: clamp(10px, 2vw, 18px) 0 clamp(24px, 4vw, 36px);
+  color: rgba(243, 241, 255, 0.86);
+  font-size: clamp(1.05rem, 3vw, 1.5rem);
+  letter-spacing: 0.02em;
+}
+
+.hero-cta {
+  font-size: clamp(0.98rem, 2.5vw, 1.1rem);
+}
